@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Heli Kiosk
+Comment=Dedicated Heli control screen
+Exec=/usr/local/bin/heli-kiosk-session
+TryExec=/usr/local/bin/heli-kiosk-session
+Type=Application
+DesktopNames=Heli

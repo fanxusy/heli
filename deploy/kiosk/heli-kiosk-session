@@ -1,0 +1,12 @@
+#!/bin/sh
+# LightDM starts this session directly, without a desktop or window manager.
+set -u
+umask 077
+mkdir -p "$HOME/.local/state/heli"
+xset s off
+xset s noblank
+xset -dpms
+while :; do
+    /opt/heli/bin/heli-ui >> "$HOME/.local/state/heli/ui.log" 2>&1
+    sleep 1
+done

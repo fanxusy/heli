@@ -1,0 +1,9 @@
+# Fixed management address; merge with any existing dhcpcd exit hook.
+# Keep the existing DHCP address and default route.
+if [ "$interface" = "end0" ]; then
+    case "$reason" in
+        PREINIT|CARRIER|BOUND|RENEW|REBIND|REBOOT|STATIC|IPV4LL|TIMEOUT)
+            /usr/sbin/ip -4 address replace 192.168.1.10/24 broadcast 192.168.1.255 dev end0
+            ;;
+    esac
+fi

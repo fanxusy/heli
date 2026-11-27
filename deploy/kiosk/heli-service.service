@@ -1,0 +1,14 @@
+[Unit]
+Description=Heli device control service
+After=local-fs.target
+
+[Service]
+Type=simple
+User=linaro
+Group=linaro
+ExecStart=/opt/heli/bin/heli-service
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
