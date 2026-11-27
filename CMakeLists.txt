@@ -28,3 +28,14 @@ foreach(target heli-service heli-ui)
 endforeach()
 
 install(TARGETS heli-service heli-ui RUNTIME DESTINATION bin)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(heli-pinyin-input-test tests/pinyin-input-smoke.cpp)
+    target_include_directories(heli-pinyin-input-test PRIVATE src/ui)
+    target_link_libraries(heli-pinyin-input-test PRIVATE Qt5::Widgets)
+    add_test(NAME pinyin-input COMMAND heli-pinyin-input-test)
+    set_tests_properties(pinyin-input PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+        SKIP_RETURN_CODE 77)
+endif()

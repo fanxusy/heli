@@ -1,4 +1,5 @@
 #include "protocol.h"
+#include "inputtest.h"
 
 #include <QApplication>
 #include <QCloseEvent>
@@ -12,6 +13,7 @@
 #include <QPushButton>
 #include <QScreen>
 #include <QStatusBar>
+#include <QTabWidget>
 #include <QTimer>
 #include <QVBoxLayout>
 
@@ -96,13 +98,20 @@ private:
         root->addWidget(weightGroup);
         root->addWidget(controlGroup, 1);
         root->addWidget(connectionLabel_);
-        setCentralWidget(central);
+        auto *tabs = new QTabWidget;
+        tabs->addTab(central, "设备控制");
+        tabs->addTab(new InputTestPage, "键盘输入测试");
+        tabs->setCurrentIndex(1);
+        setCentralWidget(tabs);
         setStyleSheet(
             "QWidget { font-size: 18px; }"
             "#weightDisplay { font-size: 36px; font-weight: bold; }"
             "QPushButton { padding: 10px; }"
             "QGroupBox { font-weight: bold; margin-top: 12px; }"
-            "QGroupBox::title { subcontrol-origin: margin; left: 12px; }");
+            "QGroupBox::title { subcontrol-origin: margin; left: 12px; }"
+            "QTabWidget::pane { border: 0; background: #f2f5fa; }"
+            "QTabBar::tab { padding: 12px 24px; background: #e8edf5; color: #708099; border-bottom: 3px solid transparent; }"
+            "QTabBar::tab:selected { background: #ffffff; color: #2867d1; border-bottom: 3px solid #397bea; }");
     }
 
     void sendCommand(const QString &command)
